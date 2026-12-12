@@ -15,6 +15,12 @@ function showMessage(text, type = "success") {
   message.className = type;
 }
 
+// Handle unexpected promise errors
+function reportUnexpectedError(error) {
+  console.error("Unexpected application error:", error);
+  showMessage("An unexpected error occurred.", "error");
+}
+
 // Check database health
 async function checkHealth() {
   const status = document.getElementById("dbStatus");
@@ -86,18 +92,22 @@ function renderStudents(data) {
 
     const actions = row.insertCell();
 
+    // Edit button
     const editButton = document.createElement("button");
     editButton.textContent = "Edit";
     editButton.className = "edit-btn";
+
     editButton.addEventListener("click", () => {
-      editStudent(student.id);
+      editStudent(student.id).catch(reportUnexpectedError);
     });
 
+    // Delete button
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Delete";
     deleteButton.className = "delete-btn";
+
     deleteButton.addEventListener("click", () => {
-      deleteStudent(student.id);
+      deleteStudent(student.id).catch(reportUnexpectedError);
     });
 
     actions.append(editButton, deleteButton);
@@ -244,5 +254,5 @@ function filterStudents() {
 searchInput.addEventListener("input", filterStudents);
 
 // Initialize application
-loadStudents();
-checkHealth();
+loadStudents().catch(reportUnexpectedError);
+checkHealth().catch(reportUnexpectedError);
