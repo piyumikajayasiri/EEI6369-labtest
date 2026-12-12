@@ -1,0 +1,10 @@
+.git
+.idea
+.vscode
+target
+.mvn/wrapper/maven-wrapper.jar
+*.log
+.env
+.env.*
+application-local.yaml
+application-local.yml
