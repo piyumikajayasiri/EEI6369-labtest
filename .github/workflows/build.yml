@@ -76,7 +76,7 @@ jobs:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           ECR_REPOSITORY: ${{ secrets.ECR_REPOSITORY }}
         run: |
-          docker build -t "$ECR_REGISTRY/$ECR_REPOSITORY:${{ github.sha }}" .
+          docker build --pull --no-cache -t "$ECR_REGISTRY/$ECR_REPOSITORY:${{ github.sha }}" .
           docker tag "$ECR_REGISTRY/$ECR_REPOSITORY:${{ github.sha }}" \
             "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
 
