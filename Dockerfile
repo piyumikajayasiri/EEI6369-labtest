@@ -11,8 +11,13 @@ RUN mvn -B clean package -DskipTests
 # Run the application on a small Java 17 runtime image.
 FROM eclipse-temurin:17-jre-alpine AS runtime
 WORKDIR /app
+
 RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+
 USER appuser
+
 COPY --from=build /app/target/*.jar ./app.jar
+
 EXPOSE 8080
+
 ENTRYPOINT ["java", "-jar", "app.jar"]

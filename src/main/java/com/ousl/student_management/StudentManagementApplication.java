@@ -1,4 +1,4 @@
-package lk.ousl.studentmanagement;
+package com.ousl.student_management;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -7,6 +7,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class StudentManagementApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(StudentManagementApplication.class, args);
+        SpringApplication.run(
+            StudentManagementApplication.class, args
+        );
     }
 }
